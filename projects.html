@@ -112,10 +112,9 @@
         const demoBtn = document.getElementById('demoBtn');
 
         const demoDatabase = {
-            'ssh-toggle': `> sudo ./ssh_toggle.sh\n[*] SSH is active. Shutting down service listeners...\n[!] Forcefully killing ALL network connections on port 22...\n[+] All connections severed successfully.\n\n[*] Window will close automatically in 5 seconds...\n> _`,
-            'stats-pull': `> ./stats_pull.sh\n--- CPU ---\nLoad:  0.15, 0.08, 0.02\n--- TEMP ---\n42°C\n--- UPTIME ---\n12d, 4h, 25m\n--- RAM ---\n2.1G / 7.8G\n--- DISK ---\n25G / 100G (26%)\n--- APPS ---\nhomser-nextcloud: Online\nhomser-jellyfin: Online\nhomser-homeassistant: Online\n> _`,
-'nightly-maintenance': `> sudo ./nightly-maintenance.sh\n[*] Running scheduled nightly maintenance...\n[*] Updating OS packages (apt-get upgrade)...\n[*] Pulling latest Docker images & pruning dangling layers...\n[*] Checking /var/run/reboot-required...\n[+] No reboot required.\n[*] Dispatching HTML summary to Telegram Bot API...\n[+] Report delivered. Maintenance complete.\n> _`};
-
+            'nightly-maintenance': `> sudo ./nightly-maintenance.sh\n[*] Running scheduled nightly maintenance...\n[*] Updating OS packages (apt-get upgrade)...\n[*] Pulling latest Docker images & pruning dangling layers...\n[*] Checking /var/run/reboot-required...\n[+] No reboot required.\n[*] Dispatching HTML summary to Telegram Bot API...\n[+] Report delivered. Maintenance complete.\n> _`,
+            'stats-pull': `> ./stats-pull.sh\n========================================\n  HOST TELEMETRY // homser\n========================================\n[UPTIME]  up 14 days, 6 hours, 12 mins\n[CPU]     Load: 0.18, 0.12, 0.09 | Temp: 43.2°C\n[MEMORY]  2.4Gi / 7.8Gi (31%)\n[DISK /]  28G / 110G (26% used)\n----------------------------------------\n[DOCKER]  4 Running / 0 Stopped\n  ● jellyfin        Up 14 days (healthy)\n  ● home-assistant  Up 14 days\n  ● immich-server   Up 6 days (healthy)\n  ● homepage        Up 14 days\n========================================\n> _`
+        };
         let originalCode = "";
         let activeScriptID = "";
 
