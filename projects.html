@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SECURE // PROJECTS</title>
+    <title>KAPOTAZ // PROJECTS</title>
     
     <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32x32.png">
@@ -46,14 +46,14 @@
 
         <h2>🔌 Hardware</h2>
 
-        <h3>[ ESP32 / Arduino Project Title ]</h3>
-        <p>Project description goes here. Detail the custom wiring, specific microcontrollers used, and how it interacts with the physical environment.</p>
+        <h3>ESP32 LM386 ESPHome Synth</h3>
+        <p>An embedded audio synthesizer built around an ESP32 and an LM386 audio amplifier, running custom ESPHome firmware for networked control and smart home integration.</p>
         <ul>
-            <li><strong>Hardware:</strong> ESP32 / Microcontroller</li>
-            <li><strong>Role:</strong> Sensor node / Actuator</li>
-            <li><strong>Status:</strong> Prototyping</li>
+            <li><strong>Hardware:</strong> ESP32 + LM386 Audio Amplifier</li>
+            <li><strong>Firmware:</strong> ESPHome</li>
+            <li><strong>Status:</strong> Completed </li>
         </ul>
-        <a href="#" class="btn">[ View Schematics ]</a>
+        <a href="https://github.com/Kapotaz/esp32-lm386-esphome-synth" target="_blank" rel="noopener noreferrer" class="btn">[ View on GitHub ]</a>
 
         <br><br>
 
@@ -87,13 +87,14 @@
 
         <br><br>
 
-        <h3>Automated APT Updater</h3>
-        <p>A scheduled maintenance script to quietly handle package updates and upgrades, complete with logging and error reporting for Debian-based systems.</p>
+        <h3>Nightly Server Maintenance (Cron)</h3>
+        <p>A scheduled root cron automation that handles OS package upgrades, updates and prunes Docker containers, checks for required reboots, and dispatches an HTML status summary via Telegram.</p>
         <ul>
-            <li><strong>Environment:</strong> Debian/Ubuntu / Cron</li>
+            <li><strong>Environment:</strong> Linux / Bash / Docker</li>
+            <li><strong>Trigger:</strong> Cron Job (Nightly at 03:00)</li>
+            <li><strong>Alerts:</strong> Telegram Bot API</li>
         </ul>
-        <button class="btn" onclick="openTerminal('apt-update')">[ View Script ]</button>
-
+        <button class="btn" onclick="openTerminal('nightly-maintenance')">[ View Script ]</button>
     </div>
 
     <div class="modal-overlay" id="scriptModal" onclick="closeTerminal(event)">
@@ -121,7 +122,7 @@
         const demoDatabase = {
             'ssh-toggle': `> sudo ./ssh_toggle.sh\n[*] SSH is active. Shutting down service listeners...\n[!] Forcefully killing ALL network connections on port 22...\n[+] All connections severed successfully.\n\n[*] Window will close automatically in 5 seconds...\n> _`,
             'stats-pull': `> ./stats_pull.sh\n--- CPU ---\nLoad:  0.15, 0.08, 0.02\n--- TEMP ---\n42°C\n--- UPTIME ---\n12d, 4h, 25m\n--- RAM ---\n2.1G / 7.8G\n--- DISK ---\n25G / 100G (26%)\n--- APPS ---\nhomser-nextcloud: Online\nhomser-jellyfin: Online\nhomser-homeassistant: Online\n> _`,
-            'apt-update': `> sudo ./apt_update.sh\n[ * ] INITIATING SYSTEM UPDATE...\n[ * ] Fetching latest package lists...\n[ * ] Installing package upgrades (non-interactive)...\n[ * ] Removing orphaned dependencies and clearing cache...\n[ + ] Update process completed successfully.\n[ + ] No reboot required. System is fully up to date.\n> _`        };
+'nightly-maintenance': `> sudo ./nightly-maintenance.sh\n[*] Running scheduled nightly maintenance...\n[*] Updating OS packages (apt-get upgrade)...\n[*] Pulling latest Docker images & pruning dangling layers...\n[*] Checking /var/run/reboot-required...\n[+] No reboot required.\n[*] Dispatching HTML summary to Telegram Bot API...\n[+] Report delivered. Maintenance complete.\n> _`};
 
         let originalCode = "";
         let activeScriptID = "";
@@ -250,7 +251,7 @@
         });
     </script>
     <footer class="site-footer">
-        <a href="https://github.com/Kapotaz/Kapotaz.github.io" target="_blank" rel="noopener noreferrer" class="github-link">
+        <a href="https://github.com/Kapotaz" target="_blank" rel="noopener noreferrer" class="github-link">
             <svg viewBox="0 0 24 24" class="github-icon" width="18" height="18">
                 <path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
             </svg>
