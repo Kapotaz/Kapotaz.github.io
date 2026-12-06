@@ -70,23 +70,6 @@
 
         <h2>📜 Scripts</h2>
 
-        <h3>SSH Service Toggle</h3>
-        <p>A quick bash script to securely enable or disable the SSH daemon on Linux machines, minimizing the attack surface when remote access isn't required.</p>
-        <ul>
-            <li><strong>Environment:</strong> Linux / Bash</li>
-        </ul>
-        <button class="btn" onclick="openTerminal('ssh-toggle')">[ View Script ]</button>
-        <br><br>
-
-        <h3>System & Container Stats</h3>
-        <p>A monitoring utility that hooks into Docker and the host OS to pull real-time resource usage, container health, and uptime statistics.</p>
-        <ul>
-            <li><strong>Environment:</strong> Linux / Docker CLI</li>
-        </ul>
-        <button class="btn" onclick="openTerminal('stats-pull')">[ View Script ]</button>
-
-        <br><br>
-
         <h3>Nightly Server Maintenance (Cron)</h3>
         <p>A scheduled root cron automation that handles OS package upgrades, updates and prunes Docker containers, checks for required reboots, and dispatches an HTML status summary via Telegram.</p>
         <ul>
@@ -95,7 +78,16 @@
             <li><strong>Alerts:</strong> Telegram Bot API</li>
         </ul>
         <button class="btn" onclick="openTerminal('nightly-maintenance')">[ View Script ]</button>
-    </div>
+
+        <br><br>
+
+        <h3>System & Container Stats</h3>
+        <p>A lightweight CLI health-check utility that aggregates host telemetry (CPU load, thermal sensors, memory, disk usage) alongside live Docker container states in a single terminal readout.</p>
+        <ul>
+            <li><strong>Environment:</strong> Linux / Bash / Docker CLI</li>
+            <li><strong>Output:</strong> Formatted terminal summary</li>
+        </ul>
+        <button class="btn" onclick="openTerminal('stats-pull')">[ View Script ]</button>
 
     <div class="modal-overlay" id="scriptModal" onclick="closeTerminal(event)">
         <div class="terminal-window" onclick="event.stopPropagation()">
